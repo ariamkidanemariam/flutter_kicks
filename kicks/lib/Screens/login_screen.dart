@@ -12,7 +12,7 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _loginFormKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
+  final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _hidePassword = true;
 
@@ -40,23 +40,23 @@ class _LoginScreenState extends State<LoginScreen> {
                 SizedBox(height: 30),
 
                 TextFormField(
-                  controller: _emailController,
+                  controller: _usernameController,
                   decoration: InputDecoration(
-                    prefixIcon: Icon(Icons.email_outlined),
-                    labelText: 'Email',
+                    prefixIcon: Icon(Icons.person_2_outlined),
+                    labelText: 'username',
                     border: OutlineInputBorder(),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'Enter your email';
+                      return 'Enter your username';
                     }
 
                     if (!value.contains('@')) {
-                      return 'Enter a valid email';
+                      return 'Enter a valid username';
                     }
                     return null;
                   },
-                  keyboardType: TextInputType.emailAddress,
+                  keyboardType: TextInputType.text,
                 ),
 
                 SizedBox(height: 30),
@@ -133,4 +133,11 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
     );
   }
-}
+
+@override
+  void dispose() {
+    _usernameController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+  }
